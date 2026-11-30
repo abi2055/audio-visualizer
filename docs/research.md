@@ -308,3 +308,5 @@ Example:
 And the number that gets the smoothing is the final bar height, the 0 to 1 number. Thats what's displayed on screen so thats what gets the smoothing.
 
 
+
+
