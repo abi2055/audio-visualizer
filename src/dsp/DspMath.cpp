@@ -1,4 +1,5 @@
 #include <dsp/DspMath.h>
+#include<Config.h>
 #include <algorithm>
 #include <cmath>
 #include <complex>
@@ -31,8 +32,13 @@ namespace dsp {
         for (int n = 0; n < N; n++) {
             total += x[n] * std::polar(1.0, -2.0 * M_PI * k * n / N); 
         }
-
         return std::abs(total);
+    }
+
+    double toHeight(double amp) {
+        double db = 20.0 * std::log10(amp + 1e-12);
+        double height = (db - config::floorDb) / (0.0 - config::floorDb);
+        return std::clamp(height, 0.0, 1.0);
     }
 
 }
