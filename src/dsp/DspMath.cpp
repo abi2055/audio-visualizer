@@ -22,4 +22,17 @@ namespace dsp {
         return total;
     }
 
+    double dftMagnitude(const std::vector<double>& x, int k) {
+        // x are the samples that are already windowed 
+        const int N = static_cast<int>(x.size());
+        std::complex<double> total(0.0, 0.0);
+        // blank variable
+
+        for (int n = 0; n < N; n++) {
+            total += x[n] * std::polar(1.0, -2.0 * M_PI * k * n / N); 
+        }
+
+        return std::abs(total);
+    }
+
 }
