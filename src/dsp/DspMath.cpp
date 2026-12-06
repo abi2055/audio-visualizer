@@ -7,13 +7,19 @@ namespace dsp {
 
     std::vector<double> makeHann(int N) {
         std::vector<double> hann(N);
-        double hannSum = 0;
         for (int i = 0; i < N; i++) {
             hann[i] = 0.5 * (1 - std::cos(2 * M_PI * i / (N - 1)));
-            hannSum += hann[i];
         }
         return hann;
     }
 
+    double sum(const std::vector<double>& v) {
+        // taking in the hann window add everything up
+        double total = 0;
+        for (size_t i = 0; i < v.size(); i++){
+            total += v[i];
+        }
+        return total;
+    }
 
 }
