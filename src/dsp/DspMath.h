@@ -22,5 +22,4 @@ namespace dsp{
     // from decibal lesson, how strong/loud = how tall the bar should be 
 
 
-
 }
