@@ -24,6 +24,7 @@ namespace dsp {
     }
 
     double dftMagnitude(const std::vector<double>& x, int k) {
+        // given a bin k find the frequency
         // x are the samples that are already windowed 
         const int N = static_cast<int>(x.size());
         std::complex<double> total(0.0, 0.0);
