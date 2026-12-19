@@ -42,6 +42,8 @@ int main(){
             std::printf("  bin %2d  %7.1f Hz  amp %.4f  height %.2f\n", k, k * fs / N, amp, height);
         }
 
+    }
+
     // checks
     double peakAmp = 2.0 * dsp::dftMagnitude(in, 21) / hannSum;
     double farAmp  = 2.0 * dsp::dftMagnitude(in, 50) / hannSum;
@@ -50,9 +52,6 @@ int main(){
     if (farAmp > 0.001)                  { std::printf("FAIL: leakage at bin 50 %.5f\n", farAmp); ok = false; }
     std::printf(ok ? "ALL CHECKS PASSED\n" : "SOME CHECKS FAILED\n");
     return ok ? 0 : 1;
-
-    }
-
 
     return 0;
 }

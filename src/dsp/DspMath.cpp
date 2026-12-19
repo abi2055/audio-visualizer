@@ -36,9 +36,9 @@ namespace dsp {
         return std::abs(total);
     }
 
-    double toHeight(double amp) {
+    double toHeight(double amp, double floorDb) {
         double db = 20.0 * std::log10(amp + 1e-12);
-        double height = (db - config::floorDb) / (0.0 - config::floorDb);
+        double height = (db - floorDb) / (0.0 - floorDb);
         return std::clamp(height, 0.0, 1.0);
     }
 
