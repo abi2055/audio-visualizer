@@ -36,3 +36,14 @@ SpectrumAnalyzer::SpectrumAnalyzer(int N, double fs, int numBars, double fMin, d
         endBin_[i] = hi;
     }
 }
+
+// lower edge of the bar
+double SpectrumAnalyzer::barLowHz(int bar) const {
+    return fMin_ * std::pow(fMax_ / fMin_, static_cast<double>(bar) / numBars_);
+}
+
+// upper edge of the bar, which is the next bar's lower edge
+double SpectrumAnalyzer::barHighHz(int bar) const {
+    return fMin_ * std::pow(fMax_ / fMin_, static_cast<double>(bar + 1) / numBars_);
+}
+
