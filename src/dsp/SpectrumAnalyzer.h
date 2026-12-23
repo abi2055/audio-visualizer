@@ -28,7 +28,8 @@ private:
     int N_;
     double fs_;
     int numBars_;
-    double fMin_, fMax;
+    double fMin_;
+    double fMax_;
     double floorDb_;
 
     std::vector<double> hann_;
